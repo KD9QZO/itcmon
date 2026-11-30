@@ -119,7 +119,9 @@ def find_servers(wp: str) -> list[dict] | None:
 
 
 def get_wiu(wp: str, servers: list[dict]) -> int:
-    """Try /api/get on server hosts (port 4014). Return process exit code."""
+    """
+    Try /api/get on server hosts (port 4014). Return process exit code.
+    """
     hosts: list[str] = []
     for s in servers:
         if isinstance(s, dict) and s.get("host"):

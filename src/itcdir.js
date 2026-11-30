@@ -26,7 +26,9 @@ const WIU_ROOT = path.join(ROOT, 'wius');
  * }
  */
 /** @type {{ hostname: string, wp: Record<string, { servers?: Array<{host:string, zjpub?:number}>, referrals?: Array<{host:string}> }> }} */
-let dirData = { hostname: os.hostname(), wp: {} };
+let dirData = {
+  hostname: os.hostname(), wp: {}
+};
 
 function loadDirData() {
   const raw = fs.readFileSync(DIR_JSON, 'utf8');
@@ -46,10 +48,7 @@ function loadDirData() {
     }
   }
 
-  const hostname =
-    typeof data.hostname === 'string' && data.hostname.trim()
-      ? data.hostname.trim()
-      : os.hostname();
+  const hostname = typeof data.hostname === 'string' && data.hostname.trim() ? data.hostname.trim() : os.hostname();
 
   dirData = { hostname, wp: wpMap };
 
@@ -58,14 +57,14 @@ function loadDirData() {
   const refs = collectReferralHosts();
   console.log(
     `[itcdir] Loaded ${DIR_JSON}: hostname=${dirData.hostname}, ` +
-      `${keys.length} wp keys (${serving.length} with servers), ` +
-      `${refs.length} unique referral host(s)`
+    `${keys.length} wp keys (${serving.length} with servers), ` +
+    `${refs.length} unique referral host(s)`
   );
   if (isLoopbackHost(dirData.hostname)) {
     console.warn(
       `[itcdir] WARNING: hostname="${dirData.hostname}" is loopback. ` +
-        `Announcements will be skipped until you set "hostname" in itcdir.json ` +
-        `to this machine's public DNS name or IP (not 127.0.0.1).`
+      `Announcements will be skipped until you set "hostname" in itcdir.json ` +
+      `to this machine's public DNS name or IP (not 127.0.0.1).`
     );
   }
 }
@@ -405,7 +404,7 @@ function handleServing(res, wpRaw, serverRaw, fromAddr) {
   if (isWpServerKnown(wp, server)) {
     console.log(
       `[itcdir] serving from ${from}: wp=${wp} server=${server} → known ` +
-        `(already in itcdir.json servers[] or referrals[]; no update written)`
+      `(already in itcdir.json servers[] or referrals[]; no update written)`
     );
     return sendJson(res, 200, { status: 'known', wp, server });
   }
@@ -413,7 +412,7 @@ function handleServing(res, wpRaw, serverRaw, fromAddr) {
   if (isLoopbackHost(server)) {
     console.log(
       `[itcdir] serving from ${from}: wp=${wp} server=${server} → ignored ` +
-        `(loopback server name is not useful for peer directory updates)`
+      `(loopback server name is not useful for peer directory updates)`
     );
     return sendJson(res, 200, {
       status: 'ignored',
@@ -426,7 +425,7 @@ function handleServing(res, wpRaw, serverRaw, fromAddr) {
   if (isAlreadyInUpdatesFile(wp, server)) {
     console.log(
       `[itcdir] serving from ${from}: wp=${wp} server=${server} → known ` +
-        `(already pending in itcdir.updates)`
+      `(already pending in itcdir.updates)`
     );
     return sendJson(res, 200, { status: 'known', wp, server, detail: 'already in updates file' });
   }
@@ -503,7 +502,7 @@ async function announceServing() {
   if (isLoopbackHost(selfName)) {
     console.warn(
       `[itcdir] Announce: SKIPPED — hostname is "${selfName}". ` +
-        `Set itcdir.json "hostname" to your public IP/DNS name so peers can record you.`
+      `Set itcdir.json "hostname" to your public IP/DNS name so peers can record you.`
     );
     return;
   }
